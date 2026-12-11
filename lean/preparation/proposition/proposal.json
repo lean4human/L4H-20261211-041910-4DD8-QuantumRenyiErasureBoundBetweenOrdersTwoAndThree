@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real order $2<\\alpha<3$ and every pair of independent equiprobable binary classical–quantum inputs, let $Z=X_1\\oplus X_2$ be the XOR of their classical bits.",
+      "id": "strict-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (alpha : ℝ) (n1 n2 : ℕ)\n    (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    2 < alpha → alpha < 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $B_i$ is an arbitrary finite-dimensional complex Hilbert space. For each $i\\in\\{1,2\\}$ and $x\\in\\{0,1\\}$, $\\sigma_{i,x}$ is a positive semidefinite matrix of trace one on $B_i$.",
+      "id": "density-hypotheses",
+      "lean_fragment": "  ∀ (alpha : ℝ) (n1 n2 : ℕ)\n    (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    2 < alpha → alpha < 3 →\n    (∀ x, (s1 x).PosSemidef ∧ trace (s1 x) = 1) →\n    (∀ x, (s2 x).PosSemidef ∧ trace (s2 x) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $B_i$ is an arbitrary finite-dimensional complex Hilbert space. For each $i\\in\\{1,2\\}$ and $x\\in\\{0,1\\}$, $\\sigma_{i,x}$ is a positive semidefinite matrix of trace one on $B_i$. The joint input is $\\rho_1\\otimes\\rho_2$. The state $\\tau_{ZB_1B_2}$ retains the XOR bit and both quantum systems after the controlled-NOT operation and the partial trace over $X_2$.\n\n$$\n\\begin{aligned}\n\\rho_i &=\n  \\tfrac12\\sum_{x=0}^1 |x\\rangle\\langle x|\\otimes \\sigma_{i,x},\\\\\n\\tau_{ZB_1B_2} &=\n  \\tfrac14\\sum_{x_1,x_2\\in\\{0,1\\}}\n  |x_1\\oplus x_2\\rangle\\langle x_1\\oplus x_2|\n  \\otimes \\sigma_{1,x_1}\\otimes \\sigma_{2,x_2}.\n\\end{aligned}\n$$",
+      "id": "independent-states-and-xor",
+      "lean_fragment": "    let cqState {b : Type} [DecidableEq b]\n        (s : Fin 2 → Matrix b b ℂ) : Matrix (Fin 2 × b) (Fin 2 × b) ℂ :=\n      (1 / 2 : ℂ) • (single 0 0 1 ⊗ₖ s 0) +\n        (1 / 2 : ℂ) • (single 1 1 1 ⊗ₖ s 1)\n    let xorState : Matrix (Fin 2 × (Fin n1 × Fin n2)) (Fin 2 × (Fin n1 × Fin n2)) ℂ :=\n      ∑ x1 : Fin 2, ∑ x2 : Fin 2, (1 / 4 : ℂ) •\n        (single (x1 + x2) (x1 + x2) 1 ⊗ₖ (s1 x1 ⊗ₖ s2 x2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a state $\\omega_{AB}$, the sandwiched conditional Rényi entropy with the conditioning marginal fixed is defined by\n\n$$\n\\widetilde H_\\alpha^\\downarrow(A\\mid B)_\\omega\n  = \\frac{1}{1-\\alpha}\\log\\operatorname{Tr}\\bigl[(M\\omega_{AB}M)^\\alpha\\bigr],\n\\qquad\nM=I_A\\otimes\\omega_B^{(1-\\alpha)/(2\\alpha)},\\qquad\n\\omega_B=\\operatorname{Tr}_A\\omega_{AB}.\n$$\n\nMatrix powers are spectral powers. Negative powers act on the support and take the value zero on the kernel. All logarithms are natural.",
+      "id": "fixed-marginal-entropy",
+      "lean_fragment": "    let condRenyiDown {b : Type} [Fintype b] [DecidableEq b]\n        (rho : Matrix (Fin 2 × b) (Fin 2 × b) ℂ) : ℝ :=\n      let marginal : Matrix b b ℂ :=\n        fun j k => ∑ x : Fin 2, rho (x, j) (x, k)\n      let sandwich := (1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ\n        (marginal ^ ((1 - alpha) / (2 * alpha)))\n      (1 / (1 - alpha)) * Real.log\n        (RCLike.re (trace ((sandwich * rho * sandwich) ^ alpha)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$ for $i=1,2$ and $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$. With $K_i=\\exp((1-\\alpha)H_i)$ and $\\delta=2^{1-\\alpha}$",
+      "id": "erasure-parameters",
+      "lean_fragment": "    let H1 := condRenyiDown (cqState s1)\n    let H2 := condRenyiDown (cqState s2)\n    let Hout := condRenyiDown xorState\n    let K1 := Real.exp ((1 - alpha) * H1)\n    let K2 := Real.exp ((1 - alpha) * H2)\n    let delta := (2 : ℝ) ^ (1 - alpha)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_{\\mathrm{out}}\\;\\ge\\;\n\\frac{1}{1-\\alpha}\\log\\left(\\delta+\\frac{(K_1-\\delta)(K_2-\\delta)}{1-\\delta}\\right).\n$$",
+      "id": "interior-lower-bound",
+      "lean_fragment": "    (1 / (1 - alpha)) * Real.log\n      (delta + (K1 - delta) * (K2 - delta) / (1 - delta)) ≤ Hout",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-579066cdda992fa53f5f008d586150949cf79c42",
+  "reading": {
+    "en": {
+      "contribution": "The target states the proposed lower bound for arbitrary finite-dimensional quantum side systems. It keeps the conditioning marginal fixed in each sandwiched Rényi entropy and spells out the exclusive-or output state and the bound computed from the two input entropies.",
+      "credit": "Christoph Hirche, Xinyue Guan, and Marco Tomamichel posed this intermediate-order quantum conjecture in the first arXiv version of Chain Rules for Rényi Information Combining in 2023. They credit Christoph Hirche and David Reeb for the earlier von Neumann entropy conjecture and Christoph Hirche for the classical Rényi erasure bound.",
+      "motivation": "For two independent uniform bits with quantum side information, information combining asks how much conditional uncertainty remains after taking their exclusive or. The authors ask whether binary erasure channels give the sharp lower bound at every Rényi order strictly between two and three.",
+      "statement": "For every real order $2<\\alpha<3$ and every pair of independent equiprobable binary classical–quantum inputs, let $Z=X_1\\oplus X_2$ be the XOR of their classical bits. Set $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$ for $i=1,2$ and $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$. With $K_i=\\exp((1-\\alpha)H_i)$ and $\\delta=2^{1-\\alpha}$, prove that\n\n$$\nH_{\\mathrm{out}}\\;\\ge\\;\n\\frac{1}{1-\\alpha}\\log\\left(\\delta+\\frac{(K_1-\\delta)(K_2-\\delta)}{1-\\delta}\\right).\n$$",
+      "title": "Binary erasure lower bound for quantum Rényi information combining between orders two and three"
+    },
+    "zh": {
+      "contribution": "目标陈述对任意有限维量子旁系统所猜测的下界。它以各态自身的条件系统边缘态定义夹心条件 Rényi 熵，写出异或输出态以及由两个输入条件熵确定的下界。",
+      "credit": "Christoph Hirche、Xinyue Guan 和 Marco Tomamichel 在二〇二三年《Chain Rules for Rényi Information Combining》的首版预印本中提出这个中间阶数的量子猜想。论文将较早的冯诺依曼熵猜想归于 Christoph Hirche 与 David Reeb，并引用 Christoph Hirche 的经典 Rényi 擦除界。",
+      "motivation": "给定两个独立均匀比特各自的量子旁信息，信息合并研究取异或后还剩多少条件不确定性。作者询问，对每个严格介于二阶与三阶的 Rényi 阶数，二元擦除信道是否给出最优下界。",
+      "statement": "任取实数阶数 $2<\\alpha<3$，以及两个相互独立、经典比特均为等概率的二元经典—量子输入。令 $Z=X_1\\oplus X_2$ 为两个经典比特的异或。对 $i=1,2$，记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$，并记 $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$。令 $K_i=\\exp((1-\\alpha)H_i)$，$\\delta=2^{1-\\alpha}$。证明\n\n$$\nH_{\\mathrm{out}}\\;\\ge\\;\n\\frac{1}{1-\\alpha}\\log\\left(\\delta+\\frac{(K_1-\\delta)(K_2-\\delta)}{1-\\delta}\\right).\n$$",
+      "title": "介于二阶与三阶的量子 Rényi 信息合并二元擦除下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-041910-4DD8-QuantumRenyiErasureBoundBetweenOrdersTwoAndThree",
+  "review_scope": {
+    "boundary_cases": "The strict guards exclude orders two and three, an empty side space has no trace-one matrix, and negative spectral powers vanish on the kernel. The erasure interpolation has a positive denominator in the admitted order range.",
+    "correspondence": {
+      "conclusion": "The output conditional entropy is at least the binary erasure expression computed from the two input conditional entropies. Lean places that same real expression on the left of the less-than-or-equal relation.",
+      "correspondence": "The aggregate of the delta term and the fraction is the argument of the natural logarithm by the erasure equality convention. The order-two formula shows that grouping explicitly. The displayed outside-range inequality is reversed for the interior range.",
+      "definitions": "Page four defines the sandwiched entropy with the conditioning marginal fixed. Page five constructs two independent uniform binary classical–quantum states and the joint state after controlled-NOT. Summing over the second bit yields the stated XOR output.",
+      "hypotheses": "The order is real and strictly between two and three. Each of the two uniform binary inputs assigns a complex positive semidefinite trace-one state to each bit value in its own arbitrary finite dimension.",
+      "reviewer": "site-review-98M3Gc5ZE9n0tE9DjFo7gWbFIDyhFqx9jQiEfIPex8A",
+      "scope": "The target covers the independently stated interior case of the binary erasure conjecture. The endpoint equalities and the binary symmetric and pure-state bounds are separate source clauses.",
+      "source_statement": "On page seven, Conjecture Five dot Six displays the binary erasure bound and then reverses it for intermediate orders and gives equality at the two endpoints. This registration takes the strict-interior lower bound."
+    },
+    "dependencies": "The target uses Mathlib matrices, finite sums, tensor products, spectral real powers and the real natural logarithm and exponential. The paper supplies the definitions and the conjecture. The recorded endpoint theorem and the classical result cover special cases.",
+    "domains": "The order is a real number and each side system is an arbitrary finite-dimensional complex Hilbert space represented in a finite orthonormal basis. The four conditional matrices may be singular and need not commute.",
+    "nonvacuity": "One-dimensional side spaces containing the scalar density one are legal at every admitted order. Orthogonal pure states in dimension two are also legal and give a channel that reveals its bit completely.",
+    "preparer": "site-publication-579066cdda992fa53f5f008d586150949cf79c42",
+    "reviewer": "site-review-98M3Gc5ZE9n0tE9DjFo7gWbFIDyhFqx9jQiEfIPex8A",
+    "source_sha256": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19",
+    "target_digest": "b3c903d033dcc530d221be4fcf3acf671c323a3c0cdc77601d65ac96da1440d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Xinyue Guan",
+      "Marco Tomamichel"
+    ],
+    "locator": "PDF page 7, Section Five, subsection B, Conjecture Five dot 6, the first sentence after equation Five dot 16, restricted to orders strictly between two and three. The following sentence identifies binary erasure channels as equality cases.",
+    "path": "README.md",
+    "prior_credit": "The authors credit Hirche and Reeb’s Conjecture Seven dot 2 for the von Neumann case and cite Hirche’s classical Rényi erasure bound, restated as Theorem One dot 2. The strict range between orders two and three with arbitrary quantum side information is the clause posed here by Hirche, Guan, and Tomamichel.",
+    "revision": "579066cdda992fa53f5f008d586150949cf79c42",
+    "sha256": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19"
+  },
+  "source_digest": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19",
+  "sources": {
+    "README.md": {
+      "sha256": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Kronecker MatrixOrder Matrix.Norms.L2Operator BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (alpha : ℝ) (n1 n2 : ℕ)\n    (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    2 < alpha → alpha < 3 →\n    (∀ x, (s1 x).PosSemidef ∧ trace (s1 x) = 1) →\n    (∀ x, (s2 x).PosSemidef ∧ trace (s2 x) = 1) →\n    let condRenyiDown {b : Type} [Fintype b] [DecidableEq b]\n        (rho : Matrix (Fin 2 × b) (Fin 2 × b) ℂ) : ℝ :=\n      let marginal : Matrix b b ℂ :=\n        fun j k => ∑ x : Fin 2, rho (x, j) (x, k)\n      let sandwich := (1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ\n        (marginal ^ ((1 - alpha) / (2 * alpha)))\n      (1 / (1 - alpha)) * Real.log\n        (RCLike.re (trace ((sandwich * rho * sandwich) ^ alpha)))\n    let cqState {b : Type} [DecidableEq b]\n        (s : Fin 2 → Matrix b b ℂ) : Matrix (Fin 2 × b) (Fin 2 × b) ℂ :=\n      (1 / 2 : ℂ) • (single 0 0 1 ⊗ₖ s 0) +\n        (1 / 2 : ℂ) • (single 1 1 1 ⊗ₖ s 1)\n    let xorState : Matrix (Fin 2 × (Fin n1 × Fin n2)) (Fin 2 × (Fin n1 × Fin n2)) ℂ :=\n      ∑ x1 : Fin 2, ∑ x2 : Fin 2, (1 / 4 : ℂ) •\n        (single (x1 + x2) (x1 + x2) 1 ⊗ₖ (s1 x1 ⊗ₖ s2 x2))\n    let H1 := condRenyiDown (cqState s1)\n    let H2 := condRenyiDown (cqState s2)\n    let Hout := condRenyiDown xorState\n    let K1 := Real.exp ((1 - alpha) * H1)\n    let K2 := Real.exp ((1 - alpha) * H2)\n    let delta := (2 : ℝ) ^ (1 - alpha)\n    (1 / (1 - alpha)) * Real.log\n      (delta + (K1 - delta) * (K2 - delta) / (1 - delta)) ≤ Hout\n",
+    "state": "preparing",
+    "target_digest": "b3c903d033dcc530d221be4fcf3acf671c323a3c0cdc77601d65ac96da1440d6"
+  },
+  "target_id": "proposition"
+}

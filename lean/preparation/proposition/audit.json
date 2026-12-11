@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equalities at orders two and three are separate claims in the sentence following the displayed conjecture.",
+      "clause": "strict-order",
+      "conclusion": "At every admitted order, the lower bound is required for every admissible pair of independent uniform inputs.",
+      "definitions": "The classical labels are the two elements of Fin 2. The side systems are indexed by independent finite matrix dimensions.",
+      "dependencies": "Page one specifies arbitrary finite dimension, page five specifies uniform binary inputs, and page seven fixes the intermediate range.",
+      "hypotheses": "The two Lean implications require the order to be strictly greater than two and strictly less than three.",
+      "nonvacuity": "Five halves is in the interval and scalar density matrices provide admissible inputs there and at every other admitted order.",
+      "quantifiers": "Alpha ranges over all real numbers. Both dimensions and both conditional-state families are universally quantified before the order guards.",
+      "scope_and_credit": "The target takes the intermediate-order clause of the binary erasure conjecture posed by Hirche, Guan, and Tomamichel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty matrix has trace zero and is excluded by the hypotheses. Singular nonempty matrices are allowed.",
+      "clause": "density-hypotheses",
+      "conclusion": "The conclusion is conditional on these density hypotheses for both channels at the admitted real order.",
+      "definitions": "Positive semidefiniteness and trace one encode a density operator in a finite orthonormal basis over the complex numbers.",
+      "dependencies": "Section Four defines quantum states and Section Five specifies the two families of conditional states of binary channels.",
+      "hypotheses": "Lean imposes both properties on each of the four matrices. Singular and noncommuting states are allowed.",
+      "nonvacuity": "The one-by-one matrix containing one is positive semidefinite with trace one. Rank-one projections in higher dimension also qualify.",
+      "quantifiers": "The side dimensions are arbitrary and independent. Each density hypothesis ranges over both values of its classical bit.",
+      "scope_and_credit": "The source allows arbitrary quantum side information. Commuting states with classical side information form a special family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal bit labels enter the zero block and unequal bit labels enter the one block. Each block receives two ordered pairs.",
+      "clause": "independent-states-and-xor",
+      "conclusion": "The output is the marginal on the XOR register and both side systems after the original second bit is discarded from the controlled-NOT state.",
+      "definitions": "Each input has two classical diagonal blocks with half weight. In the output each projector is indexed by the sum of the bit labels in Fin 2.",
+      "dependencies": "Equations Five dot One through Five dot Six give the state constructions. The Lean target uses finite sums and Kronecker products.",
+      "hypotheses": "The joint input is a tensor product and each input bit is uniform. That gives quarter weight to each pair and the tensor product of the two conditional matrices.",
+      "nonvacuity": "The construction gives normalized states for any allowed pair. With scalar conditional matrices equal to one, the XOR bit is uniform.",
+      "quantifiers": "Each input uses both possible bit labels and the XOR output double sum runs over all four ordered pairs.",
+      "scope_and_credit": "The authors combine independent inputs by controlled-NOT and retain both side systems. The conjecture concerns that marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative powers act on the support and are zero on the kernel. The order is greater than two, so the two order denominators are nonzero.",
+      "clause": "fixed-marginal-entropy",
+      "conclusion": "The trace of the powered positive semidefinite sandwich is positive and real. Lean takes its real part, natural logarithm, and multiplies by the entropy prefactor.",
+      "definitions": "Summing the diagonal classical blocks gives the marginal. Its spectral power with exponent one minus the order over twice the order forms both sandwich factors.",
+      "dependencies": "Equation Four dot One defines the entropy and Equation Four dot Eight uses the same fixed-marginal sandwich. The target uses Mathlib matrix real powers.",
+      "hypotheses": "The states are positive semidefinite and normalized. Their support is contained in the classical system tensored with the marginal support.",
+      "nonvacuity": "A normalized state has nonzero support. The sandwich factors are invertible on the marginal support, yielding a nonzero positive semidefinite sandwich.",
+      "quantifiers": "The same entropy function is applied to both inputs and the output, and its side-system index varies with the state.",
+      "scope_and_credit": "The target uses the authors’ sandwiched down-arrow entropy with the conditioning marginal fixed to the state’s actual marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the strict interval delta lies between one quarter and one half, with those endpoint values at orders three and two respectively.",
+      "clause": "erasure-parameters",
+      "conclusion": "The two exponentials and the real power of two provide the scalar parameters of the binary erasure expression.",
+      "definitions": "Each input entropy is converted by taking the natural exponential of one minus the order times the entropy. Delta is two to the power one minus the order.",
+      "dependencies": "Page two defines the scalar parameters before the classical erasure theorem. Conjecture Five dot Six uses the corresponding sandwiched quantum quantities.",
+      "hypotheses": "The input values use their own individual conditioning systems. The output value uses the joint side system of the reduced XOR state.",
+      "nonvacuity": "When a channel provides no side information about its uniform bit, its entropy is the logarithm of two and its exponential equals delta.",
+      "quantifiers": "The two input entropies and the output entropy share the chosen real order. One value of delta is determined by that order.",
+      "scope_and_credit": "These abbreviations retain the meaning of the fixed-marginal Rényi entropies of Hirche, Guan, and Tomamichel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two this expression gives the equality of Proposition Five dot Three. At order three the logarithm argument is the cubic endpoint expression in the recorded theorem.",
+      "clause": "interior-lower-bound",
+      "conclusion": "The displayed outside-range upper bound is reversed for intermediate orders. In Lean the binary erasure expression is less than or equal to the output entropy.",
+      "definitions": "The logarithm contains delta plus the product of the two shifted input exponentials divided by one minus delta. The prefactor is the reciprocal of one minus the order.",
+      "dependencies": "Conjecture Five dot Six supplies the inequality and its erasure equality case. The explicit grouping at order two confirms the placement of the logarithm.",
+      "hypotheses": "The strict interval makes one minus delta positive. The bound uses the two input entropy values from the same pair whose XOR entropy is bounded.",
+      "nonvacuity": "On erasure channels the XOR is known exactly when neither bit was erased. The output then has the indicated erasure parameter and attains the candidate bound.",
+      "quantifiers": "The inequality holds universally subject to the two order guards and the four density hypotheses for the independent channels.",
+      "scope_and_credit": "Hirche, Guan, and Tomamichel posed this interior quantum bound. The original paper settles order two and the fixed Trureturing declaration concerns order three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e9d4aaa93371d093ed266eca808192b23c12e954e0216bf200fdf4210cc775d",
+  "repository": "lean4human/L4H-20261211-041910-4DD8-QuantumRenyiErasureBoundBetweenOrdersTwoAndThree",
+  "reviewer_operation": "site-review-98M3Gc5ZE9n0tE9DjFo7gWbFIDyhFqx9jQiEfIPex8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the real-order guards, the two independent uniform binary inputs with arbitrary finite-dimensional density outputs, the controlled-NOT reduction, the fixed-marginal entropy and its support convention, the input exponential conversions, and the strict-interior lower bound. The erasure equality sentence and the explicit order-two formula determine the logarithm grouping. The sentence after the display reverses the displayed outside-range direction for intermediate orders and gives equality at the endpoints.",
+  "source_digest": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19",
+  "target_id": "proposition"
+}
