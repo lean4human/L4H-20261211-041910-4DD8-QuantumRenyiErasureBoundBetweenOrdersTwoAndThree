@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-041910-4DD8-QuantumRenyiErasureBoundBetweenOrdersTwoAndThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real order $2<\\alpha<3$ and every pair of independent equiprobable binary classical–quantum inputs, let $Z=X_1\\oplus X_2$ be the XOR of their classical bits. Set $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$ for $i=1,2$ and $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$. With $K_i=\\exp((1-\\alpha)H_i)$ and $\\delta=2^{1-\\alpha}$, prove that\n\n$$\nH_{\\mathrm{out}}\\;\\ge\\;\n\\frac{1}{1-\\alpha}\\log\\left(\\delta+\\frac{(K_1-\\delta)(K_2-\\delta)}{1-\\delta}\\right).\n$$",
+          "title": "Binary erasure lower bound for quantum Rényi information combining between orders two and three",
+          "value": "The conjecture gives the sharp lower bound on the XOR conditional entropy from the two input entropies with arbitrary finite-dimensional quantum side information. Binary erasure channels attain that bound at each pair of input entropy values."
+        },
+        "zh": {
+          "statement": "任取实数阶数 $2<\\alpha<3$，以及两个相互独立、经典比特均为等概率的二元经典—量子输入。令 $Z=X_1\\oplus X_2$ 为两个经典比特的异或。对 $i=1,2$，记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$，并记 $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$。令 $K_i=\\exp((1-\\alpha)H_i)$，$\\delta=2^{1-\\alpha}$。证明\n\n$$\nH_{\\mathrm{out}}\\;\\ge\\;\n\\frac{1}{1-\\alpha}\\log\\left(\\delta+\\frac{(K_1-\\delta)(K_2-\\delta)}{1-\\delta}\\right).\n$$",
+          "title": "介于二阶与三阶的量子 Rényi 信息合并二元擦除下界",
+          "value": "猜想由两个输入条件熵给出异或输出条件熵的最优下界，适用于任意有限维量子旁信息。每对输入熵值都可由相应的二元擦除信道达到该下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Xinyue Guan",
+          "Marco Tomamichel"
+        ],
+        "locator": "PDF page 7, Section Five, subsection B, Conjecture Five dot 6, the first sentence after equation Five dot 16, restricted to orders strictly between two and three. The following sentence identifies binary erasure channels as equality cases.",
+        "path": "README.md",
+        "prior_credit": "The authors credit Hirche and Reeb’s Conjecture Seven dot 2 for the von Neumann case and cite Hirche’s classical Rényi erasure bound, restated as Theorem One dot 2. The strict range between orders two and three with arbitrary quantum side information is the clause posed here by Hirche, Guan, and Tomamichel.",
+        "revision": "579066cdda992fa53f5f008d586150949cf79c42",
+        "sha256": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19"
+      },
+      "state": "preparing",
+      "target_digest": "b3c903d033dcc530d221be4fcf3acf671c323a3c0cdc77601d65ac96da1440d6"
+    }
+  }
 }
