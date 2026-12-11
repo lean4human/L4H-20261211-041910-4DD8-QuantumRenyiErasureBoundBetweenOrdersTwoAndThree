@@ -24,6 +24,30 @@
           "value": "猜想由两个输入条件熵给出异或输出条件熵的最优下界，适用于任意有限维量子旁信息。每对输入熵值都可由相应的二元擦除信道达到该下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict guards exclude orders two and three, an empty side space has no trace-one matrix, and negative spectral powers vanish on the kernel. The erasure interpolation has a positive denominator in the admitted order range.",
+        "correspondence": {
+          "conclusion": "The output conditional entropy is at least the binary erasure expression computed from the two input conditional entropies. Lean places that same real expression on the left of the less-than-or-equal relation.",
+          "correspondence": "The aggregate of the delta term and the fraction is the argument of the natural logarithm by the erasure equality convention. The order-two formula shows that grouping explicitly. The displayed outside-range inequality is reversed for the interior range.",
+          "definitions": "Page four defines the sandwiched entropy with the conditioning marginal fixed. Page five constructs two independent uniform binary classical–quantum states and the joint state after controlled-NOT. Summing over the second bit yields the stated XOR output.",
+          "hypotheses": "The order is real and strictly between two and three. Each of the two uniform binary inputs assigns a complex positive semidefinite trace-one state to each bit value in its own arbitrary finite dimension.",
+          "reviewer": "site-review-98M3Gc5ZE9n0tE9DjFo7gWbFIDyhFqx9jQiEfIPex8A",
+          "scope": "The target covers the independently stated interior case of the binary erasure conjecture. The endpoint equalities and the binary symmetric and pure-state bounds are separate source clauses.",
+          "source_statement": "On page seven, Conjecture Five dot Six displays the binary erasure bound and then reverses it for intermediate orders and gives equality at the two endpoints. This registration takes the strict-interior lower bound."
+        },
+        "dependencies": "The target uses Mathlib matrices, finite sums, tensor products, spectral real powers and the real natural logarithm and exponential. The paper supplies the definitions and the conjecture. The recorded endpoint theorem and the classical result cover special cases.",
+        "domains": "The order is a real number and each side system is an arbitrary finite-dimensional complex Hilbert space represented in a finite orthonormal basis. The four conditional matrices may be singular and need not commute.",
+        "evidence": {
+          "audit_sha256": "bd10a762f3824cd757486c8e939ddf198611d62260f2380026c5be0728fe686d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e9d4aaa93371d093ed266eca808192b23c12e954e0216bf200fdf4210cc775d"
+        },
+        "nonvacuity": "One-dimensional side spaces containing the scalar density one are legal at every admitted order. Orthogonal pure states in dimension two are also legal and give a channel that reveals its bit completely.",
+        "preparer": "site-publication-579066cdda992fa53f5f008d586150949cf79c42",
+        "reviewer": "site-review-98M3Gc5ZE9n0tE9DjFo7gWbFIDyhFqx9jQiEfIPex8A",
+        "source_sha256": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19",
+        "target_digest": "b3c903d033dcc530d221be4fcf3acf671c323a3c0cdc77601d65ac96da1440d6"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -36,7 +60,7 @@
         "revision": "579066cdda992fa53f5f008d586150949cf79c42",
         "sha256": "57d7ac6969979770cf36146786f21cca0fdbe0c24860bafc7ee5b9727b17fd19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3c903d033dcc530d221be4fcf3acf671c323a3c0cdc77601d65ac96da1440d6"
     }
   }
